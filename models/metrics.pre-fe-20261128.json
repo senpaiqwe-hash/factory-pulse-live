@@ -1,0 +1,72 @@
+{
+  "validation_start": "2026-07-20",
+  "validation_days": 50,
+  "purge_days": 7,
+  "train_rows": 37056,
+  "validation_rows": 12000,
+  "heldout_assets": 48,
+  "features": 191,
+  "split": "forward time split; labels within purge horizon excluded; 20% of assets held out by type; cold-start history for held-out validation assets; asset_id excluded",
+  "model": {
+    "risk_average_precision": 0.834157719909418,
+    "fault_macro_f1_all_rows": 0.7985597930866158,
+    "fault_accuracy_all_rows": 0.9896666666666667,
+    "fault_macro_f1_failures_only": 0.8796532753544538,
+    "fault_accuracy_failures_only": 0.8239700374531835,
+    "nonhealthy_validation_rows": 267,
+    "fault_threshold": 0.6
+  },
+  "baseline": {
+    "risk_average_precision": 0.7128967826735387,
+    "fault_macro_f1_all_rows": 0.3326467810580582,
+    "fault_accuracy_all_rows": 0.9778333333333333,
+    "fault_macro_f1_failures_only": 0.2688954257006875,
+    "fault_accuracy_failures_only": 0.3408239700374532,
+    "nonhealthy_validation_rows": 267,
+    "fault_threshold": 0.51
+  },
+  "model_params": {
+    "learning_rate": 0.06,
+    "max_iter": 250,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1,
+    "early_stopping": false,
+    "random_state": 42,
+    "class_weight": "balanced"
+  },
+  "classes": [
+    "bearing_wear",
+    "imbalance",
+    "misalignment",
+    "winding_overheat",
+    "lubrication_loss",
+    "overload",
+    "cavitation",
+    "healthy"
+  ],
+  "fit_seconds": 45.1,
+  "comparison": {
+    "selected_model": "HistGradientBoostingClassifier",
+    "reason": "Higher Average Precision and all-row Macro-F1 than CatBoost on the same purged temporal validation split.",
+    "catboost": {
+      "version": "1.2.10",
+      "iterations": 500,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "class_weights": "Balanced",
+      "random_seed": 42,
+      "thread_count": 4,
+      "risk_average_precision": 0.8179861514864392,
+      "fault_macro_f1_all_rows": 0.7846248794619659,
+      "fault_accuracy_all_rows": 0.9885833333333334,
+      "fault_macro_f1_failures_only": 0.8899210355172081,
+      "fault_accuracy_failures_only": 0.8426966292134831,
+      "fault_threshold": 0.68,
+      "nonhealthy_validation_rows": 267,
+      "risk_fit_seconds": 17.96,
+      "fault_fit_seconds": 64.28,
+      "selected": false
+    }
+  }
+}

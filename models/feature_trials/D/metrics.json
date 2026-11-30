@@ -1,0 +1,389 @@
+{
+  "validation_start": "2026-07-20",
+  "validation_days": 50,
+  "purge_days": 7,
+  "train_rows": 37056,
+  "validation_rows": 12000,
+  "heldout_assets": 48,
+  "features": 201,
+  "feature_groups": [
+    "D"
+  ],
+  "split": "forward time split; labels within purge horizon excluded; 20% of assets held out by type; cold-start history for held-out validation assets; asset_id excluded",
+  "model": {
+    "risk_average_precision": 0.8300699439433756,
+    "fault_macro_f1_all_rows": 0.7961064139487501,
+    "fault_accuracy_all_rows": 0.99,
+    "fault_macro_f1_failures_only": 0.8485143721385148,
+    "fault_accuracy_failures_only": 0.7677902621722846,
+    "nonhealthy_validation_rows": 267,
+    "fault_threshold": 0.8200000000000001
+  },
+  "subgroups": {
+    "ALL": {
+      "rows": 12000,
+      "risk_average_precision": 0.8300699439433756,
+      "fault_macro_f1_all_rows": 0.7961064139487501,
+      "fault_accuracy_all_rows": 0.99,
+      "fault_macro_f1_failures_only": 0.8485143721385148,
+      "fault_accuracy_failures_only": 0.7677902621722846,
+      "nonhealthy_validation_rows": 267
+    },
+    "SEEN_ASSETS": {
+      "rows": 9600,
+      "risk_average_precision": 0.8320237424527277,
+      "fault_macro_f1_all_rows": 0.7810850336572346,
+      "fault_accuracy_all_rows": 0.9891666666666666,
+      "fault_macro_f1_failures_only": 0.8322242239617198,
+      "fault_accuracy_failures_only": 0.7844827586206896,
+      "nonhealthy_validation_rows": 232
+    },
+    "UNSEEN_ASSETS": {
+      "rows": 2400,
+      "risk_average_precision": 0.8961192187260012,
+      "fault_macro_f1_all_rows": 0.6714164590510094,
+      "fault_accuracy_all_rows": 0.9933333333333333,
+      "fault_macro_f1_failures_only": 0.6444943944943945,
+      "fault_accuracy_failures_only": 0.6571428571428571,
+      "nonhealthy_validation_rows": 35
+    }
+  },
+  "per_class_f1": {
+    "bearing_wear": 0.7933884297520661,
+    "imbalance": 0.8709677419354839,
+    "misalignment": 0.7435897435897436,
+    "winding_overheat": 0.7272727272727273,
+    "lubrication_loss": 0.8089887640449438,
+    "overload": 0.8,
+    "cavitation": 0.6296296296296297,
+    "healthy": 0.9950142753654068
+  },
+  "confusion_matrix": {
+    "labels": [
+      "bearing_wear",
+      "imbalance",
+      "misalignment",
+      "winding_overheat",
+      "lubrication_loss",
+      "overload",
+      "cavitation",
+      "healthy"
+    ],
+    "matrix": [
+      [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      [
+        0,
+        27,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        29,
+        0,
+        0,
+        0,
+        0,
+        14
+      ],
+      [
+        0,
+        0,
+        0,
+        36,
+        0,
+        0,
+        0,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        6
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        17
+      ],
+      [
+        15,
+        6,
+        6,
+        20,
+        11,
+        0,
+        0,
+        11675
+      ]
+    ]
+  },
+  "feature_importance_risk_gain": [
+    {
+      "feature": "vibration_max_mm_s",
+      "gain": 120182.21876547203,
+      "gain_share": 0.26641291443362375
+    },
+    {
+      "feature": "bearing_temp_mean_c",
+      "gain": 82252.50527208166,
+      "gain_share": 0.18233254364994173
+    },
+    {
+      "feature": "temperature_deviation",
+      "gain": 54936.490574346826,
+      "gain_share": 0.12177999967888638
+    },
+    {
+      "feature": "vibration_change_7d",
+      "gain": 36227.18634004446,
+      "gain_share": 0.08030630815208432
+    },
+    {
+      "feature": "winding_temp_mean_c",
+      "gain": 22075.27125813324,
+      "gain_share": 0.048935170387133145
+    },
+    {
+      "feature": "vibration",
+      "gain": 14842.944128952988,
+      "gain_share": 0.032902970545804926
+    },
+    {
+      "feature": "coupling_temp_c",
+      "gain": 8696.168557669334,
+      "gain_share": 0.019277157916145333
+    },
+    {
+      "feature": "bearing_temp_max_c_mean_7d",
+      "gain": 7850.4709504636285,
+      "gain_share": 0.017402464915969643
+    },
+    {
+      "feature": "vibration_2x_mm_s_change_7d",
+      "gain": 6989.270913486467,
+      "gain_share": 0.01549340703604185
+    },
+    {
+      "feature": "load_mean_7d",
+      "gain": 4526.002380790997,
+      "gain_share": 0.010032977402032019
+    },
+    {
+      "feature": "age_years",
+      "gain": 4356.542078844305,
+      "gain_share": 0.00965732771453107
+    },
+    {
+      "feature": "temperature_c_change_7d",
+      "gain": 4350.686539166431,
+      "gain_share": 0.009644347496598763
+    },
+    {
+      "feature": "winding_temp_max_c",
+      "gain": 4224.588461287762,
+      "gain_share": 0.00936482065163602
+    },
+    {
+      "feature": "bearing_temp_max_c_change_7d",
+      "gain": 4070.9292421895443,
+      "gain_share": 0.009024197880563401
+    },
+    {
+      "feature": "vibration_expected",
+      "gain": 3897.9238776871757,
+      "gain_share": 0.008640689705700439
+    },
+    {
+      "feature": "temperature_repair_interaction",
+      "gain": 3802.5144558698757,
+      "gain_share": 0.008429191678855252
+    },
+    {
+      "feature": "coupling_temp_c_mean_7d",
+      "gain": 3529.176628238783,
+      "gain_share": 0.00782327236706205
+    },
+    {
+      "feature": "vibration_max_mm_s_change_7d",
+      "gain": 3495.804721997494,
+      "gain_share": 0.007749295476859207
+    },
+    {
+      "feature": "load_mean_14d",
+      "gain": 3205.5041238284493,
+      "gain_share": 0.007105774087301878
+    },
+    {
+      "feature": "coupling_temp_c_change_7d",
+      "gain": 2915.238890518168,
+      "gain_share": 0.006462331092495357
+    }
+  ],
+  "feature_importance_fault_gain": [
+    {
+      "feature": "flow_rate_mean_14d",
+      "gain": 3069.4619962800884,
+      "gain_share": 0.11998980862143396
+    },
+    {
+      "feature": "vibration_2x_mm_s",
+      "gain": 2146.7135477075403,
+      "gain_share": 0.0839182071863524
+    },
+    {
+      "feature": "vibration_1x_mm_s_lag_1",
+      "gain": 1910.341378551659,
+      "gain_share": 0.07467806954176846
+    },
+    {
+      "feature": "temperature_repair_interaction",
+      "gain": 1860.8910894926437,
+      "gain_share": 0.07274498461429363
+    },
+    {
+      "feature": "vibration_1x_mm_s",
+      "gain": 1858.3548973443244,
+      "gain_share": 0.07264584111263998
+    },
+    {
+      "feature": "bearing_temp_mean_c",
+      "gain": 1658.6141533335137,
+      "gain_share": 0.06483768004832133
+    },
+    {
+      "feature": "vibration_high_mm_s_mean_7d",
+      "gain": 1652.7910282605014,
+      "gain_share": 0.06461004547785386
+    },
+    {
+      "feature": "load_mean_7d",
+      "gain": 1324.8789601345236,
+      "gain_share": 0.051791477811344674
+    },
+    {
+      "feature": "load_mean_14d",
+      "gain": 1205.6555833672342,
+      "gain_share": 0.04713085970340091
+    },
+    {
+      "feature": "vibration_2x_mm_s_change_7d",
+      "gain": 1189.7576476907807,
+      "gain_share": 0.04650938588759692
+    },
+    {
+      "feature": "winding_temp_max_c",
+      "gain": 1135.568230518026,
+      "gain_share": 0.044391041433830776
+    },
+    {
+      "feature": "vibration",
+      "gain": 940.8988790277489,
+      "gain_share": 0.03678112860282482
+    },
+    {
+      "feature": "bearing_temp_max_c",
+      "gain": 732.9346955238893,
+      "gain_share": 0.028651501127722547
+    },
+    {
+      "feature": "vibration_high_mm_s_change_7d",
+      "gain": 679.4084892714791,
+      "gain_share": 0.02655908256960333
+    },
+    {
+      "feature": "current_norm_ratio",
+      "gain": 632.9320835580087,
+      "gain_share": 0.02474225113994892
+    },
+    {
+      "feature": "vibration_deviation",
+      "gain": 382.20096086052104,
+      "gain_share": 0.014940800767092262
+    },
+    {
+      "feature": "bearing_temp_mean_c_change_7d",
+      "gain": 367.68394224933354,
+      "gain_share": 0.014373309041499568
+    },
+    {
+      "feature": "vibration_2x_mm_s_lag_1",
+      "gain": 360.43999061820637,
+      "gain_share": 0.014090132259726324
+    },
+    {
+      "feature": "vibration_high_mm_s",
+      "gain": 332.5692409151896,
+      "gain_share": 0.013000623437967413
+    },
+    {
+      "feature": "days_since_repair",
+      "gain": 229.74006467604693,
+      "gain_share": 0.008980878872767542
+    }
+  ],
+  "baseline": {
+    "risk_average_precision": 0.7128967826735387,
+    "fault_macro_f1_all_rows": 0.3326467810580582,
+    "fault_accuracy_all_rows": 0.9778333333333333,
+    "fault_macro_f1_failures_only": 0.2688954257006875,
+    "fault_accuracy_failures_only": 0.3408239700374532,
+    "nonhealthy_validation_rows": 267,
+    "fault_threshold": 0.51
+  },
+  "model_params": {
+    "learning_rate": 0.06,
+    "max_iter": 250,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42,
+    "class_weight": "balanced"
+  },
+  "classes": [
+    "bearing_wear",
+    "imbalance",
+    "misalignment",
+    "winding_overheat",
+    "lubrication_loss",
+    "overload",
+    "cavitation",
+    "healthy"
+  ],
+  "fit_seconds": 42.75
+}

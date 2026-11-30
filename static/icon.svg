@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Factory Pulse">
+  <rect width="64" height="64" rx="17" fill="#581845"/>
+  <path d="M10 49V27l12 7v-9l12 8V17h18v32H10Z" fill="none" stroke="#fff3e8" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M13 40h8l3-7 5 13 5-10 3 4h13" fill="none" stroke="#FF5733" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 22h7M40 27h7" stroke="#FFC300" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

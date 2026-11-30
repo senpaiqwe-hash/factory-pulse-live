@@ -1,0 +1,25 @@
+{
+  "status": "legacy_not_comparable",
+  "reason": "The previous validation did not purge the 7-day target horizon before the validation period, and its fault macro-F1 was calculated only on nonhealthy rows. These values are not comparable to the competition score.",
+  "previous_record": {
+    "validation_start": "2026-07-20",
+    "validation_days": 50,
+    "validation_rows": 12000,
+    "train_rows": 38400,
+    "heldout_assets": 48,
+    "features_after_train_only_constant_filter": 173,
+    "model": {
+      "risk_average_precision": 0.8592738810112206,
+      "fault_macro_f1_on_nonhealthy_rows": 0.8796221268590794,
+      "fault_accuracy_on_nonhealthy_rows": 0.846441947565543,
+      "nonhealthy_validation_rows": 267
+    },
+    "baseline": {
+      "risk_average_precision": 0.7747343643097706,
+      "fault_macro_f1_on_nonhealthy_rows": 0.6192923966652734,
+      "fault_accuracy_on_nonhealthy_rows": 0.5580524344569289,
+      "nonhealthy_validation_rows": 267
+    }
+  },
+  "next_step": "Run train.py to replace this file with purged temporal validation metrics."
+}

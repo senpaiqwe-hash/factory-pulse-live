@@ -1,0 +1,19 @@
+{
+  "name": "Factory Pulse",
+  "short_name": "Factory Pulse",
+  "description": "Локальная платформа профиля сотрудника и прогнозного обслуживания промышленного оборудования",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#581845",
+  "theme_color": "#581845",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

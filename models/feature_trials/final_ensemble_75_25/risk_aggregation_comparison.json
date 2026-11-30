@@ -1,0 +1,446 @@
+{
+  "validation_split": "same 2026-07-20 forward split, 7-day purge, 48 held-out assets",
+  "threshold_constraint": "maximize fault-only Macro-F1 subject to all-class Macro-F1 >= baseline 0.79960058",
+  "variants": [
+    {
+      "name": "probability_90_cat_10_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "0.9*P(CatBoost)+0.1*P(XGBoost)",
+      "subgroups_ap": {
+        "ALL": 0.8478066707188964,
+        "SEEN_ASSETS": 0.8468979332901054,
+        "UNSEEN_ASSETS": 0.9229927541110077
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.68,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8478066707188964,
+          "macro_f1_fault_only": 0.9062441583562935,
+          "macro_f1_all": 0.8001872565318147,
+          "accuracy_all": 0.9891666666666666,
+          "accuracy_fault_only": 0.8651685393258427,
+          "healthy_false_positives": 94,
+          "healthy_false_positive_rate": 0.008011591238387454
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8468979332901054,
+          "macro_f1_fault_only": 0.879628642066386,
+          "macro_f1_all": 0.7723481022026537,
+          "accuracy_all": 0.9875,
+          "accuracy_fault_only": 0.8620689655172413,
+          "healthy_false_positives": 88,
+          "healthy_false_positive_rate": 0.009393680614859094
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9229927541110077,
+          "macro_f1_fault_only": 0.8064713064713064,
+          "macro_f1_all": 0.7928980107596859,
+          "accuracy_all": 0.9958333333333333,
+          "accuracy_fault_only": 0.8857142857142857,
+          "healthy_false_positives": 6,
+          "healthy_false_positive_rate": 0.002536997885835095
+        }
+      }
+    },
+    {
+      "name": "probability_50_cat_50_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "0.5*P(CatBoost)+0.5*P(XGBoost)",
+      "subgroups_ap": {
+        "ALL": 0.8435505745320093,
+        "SEEN_ASSETS": 0.8431572914224665,
+        "UNSEEN_ASSETS": 0.9342708934878897
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.5,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8435505745320093,
+          "macro_f1_fault_only": 0.9237385187625773,
+          "macro_f1_all": 0.8095991370400207,
+          "accuracy_all": 0.9895,
+          "accuracy_fault_only": 0.8913857677902621,
+          "healthy_false_positives": 97,
+          "healthy_false_positive_rate": 0.008267280320463649
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8431572914224665,
+          "macro_f1_fault_only": 0.8993096587883039,
+          "macro_f1_all": 0.7868601107529808,
+          "accuracy_all": 0.9878125,
+          "accuracy_fault_only": 0.8793103448275862,
+          "healthy_false_positives": 89,
+          "healthy_false_positive_rate": 0.009500426985482494
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9342708934878897,
+          "macro_f1_fault_only": 0.8412698412698413,
+          "macro_f1_all": 0.8108729150492859,
+          "accuracy_all": 0.99625,
+          "accuracy_fault_only": 0.9714285714285714,
+          "healthy_false_positives": 8,
+          "healthy_false_positive_rate": 0.0033826638477801266
+        }
+      }
+    },
+    {
+      "name": "probability_75_cat_25_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "0.75*P(CatBoost)+0.25*P(XGBoost)",
+      "subgroups_ap": {
+        "ALL": 0.8463152049309232,
+        "SEEN_ASSETS": 0.8458207066445613,
+        "UNSEEN_ASSETS": 0.9307718114690948
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.55,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8463152049309232,
+          "macro_f1_fault_only": 0.9213200061478354,
+          "macro_f1_all": 0.803201214411225,
+          "accuracy_all": 0.9890833333333333,
+          "accuracy_fault_only": 0.8913857677902621,
+          "healthy_false_positives": 102,
+          "healthy_false_positive_rate": 0.008693428790590641
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8458207066445613,
+          "macro_f1_fault_only": 0.8965665273323012,
+          "macro_f1_all": 0.7794254829972873,
+          "accuracy_all": 0.9872916666666667,
+          "accuracy_fault_only": 0.8793103448275862,
+          "healthy_false_positives": 94,
+          "healthy_false_positive_rate": 0.010034158838599488
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9307718114690948,
+          "macro_f1_fault_only": 0.8412698412698413,
+          "macro_f1_all": 0.8108729150492859,
+          "accuracy_all": 0.99625,
+          "accuracy_fault_only": 0.9714285714285714,
+          "healthy_false_positives": 8,
+          "healthy_false_positive_rate": 0.0033826638477801266
+        }
+      }
+    },
+    {
+      "name": "power2_90_cat_10_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "sqrt(0.9*P(CatBoost)^2+0.1*P(XGBoost)^2)",
+      "subgroups_ap": {
+        "ALL": 0.8480658672088716,
+        "SEEN_ASSETS": 0.8472194250038002,
+        "UNSEEN_ASSETS": 0.9229184280531293
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.75,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8480658672088716,
+          "macro_f1_fault_only": 0.8941743155648431,
+          "macro_f1_all": 0.8013559074592388,
+          "accuracy_all": 0.9895,
+          "accuracy_fault_only": 0.846441947565543,
+          "healthy_false_positives": 85,
+          "healthy_false_positive_rate": 0.007244523992158868
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8472194250038002,
+          "macro_f1_fault_only": 0.8662437826723541,
+          "macro_f1_all": 0.7723825880052345,
+          "accuracy_all": 0.9878125,
+          "accuracy_fault_only": 0.8405172413793104,
+          "healthy_false_positives": 80,
+          "healthy_false_positive_rate": 0.008539709649871904
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9229184280531293,
+          "macro_f1_fault_only": 0.8064713064713064,
+          "macro_f1_all": 0.7975297624738088,
+          "accuracy_all": 0.99625,
+          "accuracy_fault_only": 0.8857142857142857,
+          "healthy_false_positives": 5,
+          "healthy_false_positive_rate": 0.0021141649048625794
+        }
+      }
+    },
+    {
+      "name": "power0.5_90_cat_10_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "(0.9*sqrt(P(CatBoost))+0.1*sqrt(P(XGBoost)))^2",
+      "subgroups_ap": {
+        "ALL": 0.8477262917186269,
+        "SEEN_ASSETS": 0.8467542609073078,
+        "UNSEEN_ASSETS": 0.9237503298685834
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.58,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8477262917186269,
+          "macro_f1_fault_only": 0.9142791688642549,
+          "macro_f1_all": 0.7999546473308333,
+          "accuracy_all": 0.9888333333333333,
+          "accuracy_fault_only": 0.8764044943820225,
+          "healthy_false_positives": 101,
+          "healthy_false_positive_rate": 0.008608199096565244
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8467542609073078,
+          "macro_f1_fault_only": 0.8939707521801351,
+          "macro_f1_all": 0.7788359150030539,
+          "accuracy_all": 0.9872916666666667,
+          "accuracy_fault_only": 0.875,
+          "healthy_false_positives": 93,
+          "healthy_false_positive_rate": 0.009927412467976088
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9237503298685834,
+          "macro_f1_fault_only": 0.8064713064713064,
+          "macro_f1_all": 0.7775672222403073,
+          "accuracy_all": 0.995,
+          "accuracy_fault_only": 0.8857142857142857,
+          "healthy_false_positives": 8,
+          "healthy_false_positive_rate": 0.0033826638477801266
+        }
+      }
+    },
+    {
+      "name": "geometric_90_cat_10_xgb",
+      "score_kind": "probability aggregation",
+      "formula": "P(CatBoost)^0.9*P(XGBoost)^0.1",
+      "subgroups_ap": {
+        "ALL": 0.8481000573482954,
+        "SEEN_ASSETS": 0.8472175608966366,
+        "UNSEEN_ASSETS": 0.9243115564327169
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.57,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8481000573482954,
+          "macro_f1_fault_only": 0.9156099293938976,
+          "macro_f1_all": 0.8030742488830953,
+          "accuracy_all": 0.9890833333333333,
+          "accuracy_fault_only": 0.8801498127340824,
+          "healthy_false_positives": 99,
+          "healthy_false_positive_rate": 0.008437739708514446
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8472175608966366,
+          "macro_f1_fault_only": 0.8939707521801351,
+          "macro_f1_all": 0.7793824060336072,
+          "accuracy_all": 0.9873958333333334,
+          "accuracy_fault_only": 0.875,
+          "healthy_false_positives": 92,
+          "healthy_false_positive_rate": 0.00982066609735269
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9243115564327169,
+          "macro_f1_fault_only": 0.8192918192918194,
+          "macro_f1_all": 0.7999491809267518,
+          "accuracy_all": 0.9958333333333333,
+          "accuracy_fault_only": 0.9142857142857143,
+          "healthy_false_positives": 7,
+          "healthy_false_positive_rate": 0.002959830866807611
+        }
+      }
+    },
+    {
+      "name": "rank_mean_cat_xgb_hgb",
+      "score_kind": "rank score",
+      "formula": "mean normalized validation ranks of CatBoost, XGBoost, HGB",
+      "subgroups_ap": {
+        "ALL": 0.8474675173344507,
+        "SEEN_ASSETS": 0.8474526020246974,
+        "UNSEEN_ASSETS": 0.934797390673975
+      }
+    },
+    {
+      "name": "power2_equal_cat_xgb_hgb",
+      "score_kind": "probability aggregation",
+      "formula": "quadratic power mean of CatBoost, XGBoost, HGB",
+      "subgroups_ap": {
+        "ALL": 0.844523542348369,
+        "SEEN_ASSETS": 0.8442484187878875,
+        "UNSEEN_ASSETS": 0.9339418492972926
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.5,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.844523542348369,
+          "macro_f1_fault_only": 0.9237385187625773,
+          "macro_f1_all": 0.8084590308669087,
+          "accuracy_all": 0.9894166666666667,
+          "accuracy_fault_only": 0.8913857677902621,
+          "healthy_false_positives": 98,
+          "healthy_false_positive_rate": 0.008352510014489048
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8442484187878875,
+          "macro_f1_fault_only": 0.8993096587883039,
+          "macro_f1_all": 0.7852940188668799,
+          "accuracy_all": 0.9877083333333333,
+          "accuracy_fault_only": 0.8793103448275862,
+          "healthy_false_positives": 90,
+          "healthy_false_positive_rate": 0.009607173356105893
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9339418492972926,
+          "macro_f1_fault_only": 0.8412698412698413,
+          "macro_f1_all": 0.8108729150492859,
+          "accuracy_all": 0.99625,
+          "accuracy_fault_only": 0.9714285714285714,
+          "healthy_false_positives": 8,
+          "healthy_false_positive_rate": 0.0033826638477801266
+        }
+      }
+    },
+    {
+      "name": "power0.5_equal_cat_xgb_hgb",
+      "score_kind": "probability aggregation",
+      "formula": "0.5 power mean of CatBoost, XGBoost, HGB",
+      "subgroups_ap": {
+        "ALL": 0.8439641573090867,
+        "SEEN_ASSETS": 0.8438031619701392,
+        "UNSEEN_ASSETS": 0.9313806134236305
+      },
+      "selected_threshold_under_baseline_all_f1_floor": 0.44,
+      "subgroups_at_selected_threshold": {
+        "ALL": {
+          "rows": 12000,
+          "fault_rows": 267,
+          "average_precision": 0.8439641573090867,
+          "macro_f1_fault_only": 0.9198986330661515,
+          "macro_f1_all": 0.8076458701147871,
+          "accuracy_all": 0.9895,
+          "accuracy_fault_only": 0.8838951310861424,
+          "healthy_false_positives": 95,
+          "healthy_false_positive_rate": 0.008096820932412853
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "fault_rows": 232,
+          "average_precision": 0.8438031619701392,
+          "macro_f1_fault_only": 0.8969836266115255,
+          "macro_f1_all": 0.7873952647674277,
+          "accuracy_all": 0.9880208333333333,
+          "accuracy_fault_only": 0.875,
+          "healthy_false_positives": 86,
+          "healthy_false_positive_rate": 0.009180187873612296
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "fault_rows": 35,
+          "average_precision": 0.9313806134236305,
+          "macro_f1_fault_only": 0.8302808302808303,
+          "macro_f1_all": 0.7989152206863407,
+          "accuracy_all": 0.9954166666666666,
+          "accuracy_fault_only": 0.9428571428571428,
+          "healthy_false_positives": 9,
+          "healthy_false_positive_rate": 0.0038054968287526427
+        }
+      }
+    }
+  ],
+  "selected_probability_blend_threshold_grid": [
+    {
+      "threshold": 0.15,
+      "macro_f1_fault_only": 0.9314200133699329,
+      "macro_f1_all": 0.7402607894082771,
+      "healthy_false_positives": 177,
+      "healthy_false_positive_rate": 0.015085655842495525
+    },
+    {
+      "threshold": 0.2,
+      "macro_f1_fault_only": 0.9289137477057725,
+      "macro_f1_all": 0.755901147593701,
+      "healthy_false_positives": 160,
+      "healthy_false_positive_rate": 0.013636751044063752
+    },
+    {
+      "threshold": 0.25,
+      "macro_f1_fault_only": 0.9289137477057725,
+      "macro_f1_all": 0.7630064965671846,
+      "healthy_false_positives": 150,
+      "healthy_false_positive_rate": 0.012784454103809767
+    },
+    {
+      "threshold": 0.3,
+      "macro_f1_fault_only": 0.9253034878510223,
+      "macro_f1_all": 0.7624090555309315,
+      "healthy_false_positives": 148,
+      "healthy_false_positive_rate": 0.012613994715758971
+    },
+    {
+      "threshold": 0.35,
+      "macro_f1_fault_only": 0.9235403376894002,
+      "macro_f1_all": 0.7663225626281898,
+      "healthy_false_positives": 142,
+      "healthy_false_positive_rate": 0.01210261655160658
+    },
+    {
+      "threshold": 0.55,
+      "macro_f1_fault_only": 0.9213200061478354,
+      "macro_f1_all": 0.803201214411225,
+      "healthy_false_positives": 102,
+      "healthy_false_positive_rate": 0.008693428790590641
+    },
+    {
+      "threshold": 0.75,
+      "macro_f1_fault_only": 0.8933533755938127,
+      "macro_f1_all": 0.8099420406403601,
+      "healthy_false_positives": 75,
+      "healthy_false_positive_rate": 0.0063922270519048835
+    },
+    {
+      "threshold": 0.77,
+      "macro_f1_fault_only": 0.8853622439184706,
+      "macro_f1_all": 0.8055452865638402,
+      "healthy_false_positives": 73,
+      "healthy_false_positive_rate": 0.006221767663854087
+    }
+  ],
+  "final_selection": {
+    "name": "probability_75_cat_25_xgb",
+    "reason": "75/25 probability mixture is best under the 40*AP+25*fault-F1 validation search and supports exact additive weighted TreeSHAP"
+  }
+}

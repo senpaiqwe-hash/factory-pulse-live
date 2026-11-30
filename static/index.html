@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#581845">
+  <meta name="description" content="Factory Pulse — профиль сотрудника и локальная диагностика промышленного оборудования">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Factory Pulse</title>
+</head>
+<body>
+  <aside id="nav-drawer" class="nav-drawer" aria-label="Навигация Factory Pulse">
+    <div class="nav-brand">
+      <img src="/static/icon.svg" width="40" height="40" alt="">
+      <span><b>Factory Pulse</b><small data-i18n="brand_subtitle">Промышленная аналитика</small></span>
+    </div>
+    <nav class="nav-menu" aria-label="Разделы">
+      <button class="nav-item is-active" type="button" data-tab="profile" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.1 20a6.9 6.9 0 0 1 13.8 0"/></svg><span data-i18n="nav_profile">Профиль</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="priority">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></svg><span data-i18n="nav_priority">Приоритетный список</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="forecasts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V9m6 7V5m6 11v-4"/><circle cx="6" cy="7" r="1.5"/><circle cx="12" cy="3" r="1.5"/><circle cx="18" cy="10" r="1.5"/></svg><span data-i18n="nav_forecasts">Прогнозы</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="device">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V8l8-4 8 4v11H4Z"/><path d="M8 19v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/></svg><span data-i18n="nav_device">Карточка прогноза</span>
+      </button>
+    </nav>
+    <div class="nav-bottom"><span class="local-dot"></span><span data-i18n="local_mode">Локальный режим</span></div>
+  </aside>
+  <button id="nav-edge" class="nav-edge" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-drawer"><span aria-hidden="true">›</span></button>
+
+  <div class="app-frame">
+    <header class="topbar">
+      <div class="page-context"><span class="page-kicker" data-i18n="workspace_kicker">РАБОЧЕЕ ПРОСТРАНСТВО</span><h1 id="section-title" data-i18n="profile_section_title">Профиль сотрудника</h1></div>
+      <div class="language" role="group" aria-label="Язык"><span class="language-caption" data-i18n="language_label">Язык</span><button id="lang-ru" class="active" type="button" aria-pressed="true">RU</button><button id="lang-kk" type="button" aria-pressed="false">KK</button></div>
+    </header>
+
+    <main class="page-shell">
+      <section id="profile-panel" class="tab-panel is-active profile-page" data-panel="profile">
+        <div class="profile-hero panel">
+          <div class="profile-avatar" role="img" aria-label="Фото сотрудника не задано" data-i18n-aria="employee_photo_aria">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#e2e8f0"/><circle cx="60" cy="44" r="21" fill="#94a3b8"/><path d="M20 112c4-25 18-38 40-38s36 13 40 38" fill="#64748b"/><path d="M14 109h92" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="avatar-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          </div>
+          <div class="profile-copy">
+            <div class="eyebrow"><span class="status-dot profile-dot"></span><span data-i18n="profile_eyebrow">ЛИЧНЫЙ ПРОФИЛЬ</span></div>
+            <p class="profile-label" data-i18n="employee_name_label">ФИО сотрудника</p>
+            <h2 data-i18n="employee_missing">Профиль сотрудника не настроен</h2>
+            <p class="profile-role"><span data-i18n="position_label">Должность</span><b data-i18n="position_missing">Не указана</b></p>
+          </div>
+          <div class="profile-status-stack">
+            <div class="profile-badge"><span class="badge-icon">↗</span><span><small data-i18n="efficiency_label">Оценка эффективности</small><b data-i18n="efficiency_missing">Нет данных</b></span></div>
+            <div class="profile-badge"><span class="badge-icon shift-icon">◷</span><span><small data-i18n="shift_label">Статус смены</small><b data-i18n="shift_missing">Не назначена</b></span></div>
+          </div>
+        </div>
+
+        <section class="company-section">
+          <header class="section-heading"><div><div class="eyebrow" data-i18n="company_eyebrow">МЕСТО РАБОТЫ</div><h2 data-i18n="company_heading">Предприятие</h2><p data-i18n="company_subtitle">Организация и рабочая зона сотрудника</p></div><span class="setup-state"><i></i><span data-i18n="not_configured">Не настроено</span></span></header>
+          <div class="company-grid">
+            <article class="company-card company-main"><span class="company-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l6 3V8l6 4V5h6v15H3Z"/><path d="M7 16h2m3 0h2m3-7h1m-1 4h1m-1 4h1"/></svg></span><div><small data-i18n="enterprise_label">Название предприятия</small><h3 data-i18n="enterprise_missing">Предприятие не указано</h3><p data-i18n="enterprise_note">Добавьте рабочую организацию в профиль</p></div></article>
+            <article class="company-card"><span class="info-icon">⌖</span><div><small data-i18n="location_label">Регион и локация</small><b data-i18n="location_missing">Не указаны</b></div></article>
+            <article class="company-card"><span class="info-icon">▦</span><div><small data-i18n="workshops_label">Цеха и участки</small><b data-i18n="workshops_missing">Не назначены</b></div></article>
+            <article class="company-card"><span class="info-icon">◷</span><div><small data-i18n="work_mode_label">Режим работы и сменность</small><b data-i18n="work_mode_missing">Не указаны</b></div></article>
+            <article class="company-card"><span class="info-icon status-icon">●</span><div><small data-i18n="enterprise_status_label">Статус предприятия</small><b data-i18n="enterprise_status_missing">Нет данных</b></div></article>
+          </div>
+          <p class="profile-footnote"><span aria-hidden="true">i</span><span data-i18n="profile_data_note">Персональные и корпоративные сведения в текущем демо-проекте не подключены. Здесь отображаются только заданные данные.</span></p>
+        </section>
+      </section>
+
+      <section id="priority-panel" class="tab-panel" data-panel="priority" hidden>
+        <div class="section-heading priority-heading"><div><div class="eyebrow" data-i18n="ranking_eyebrow">ПРИОРИТЕТНЫЙ СПИСОК</div><h2 data-i18n="ranking_title">Топ‑10 для осмотра</h2><p data-i18n="ranking_subtitle">Устройства отсортированы по риску отказа в ближайшие 7 дней</p></div><div class="priority-tools"><label class="control date-control"><span data-i18n="date_label">Дата прогноза</span><input type="date" id="date" aria-label="Дата прогноза"></label><label class="control"><span data-i18n="shop_filter">Цех</span><select id="shop-filter" aria-label="Цех"><option value="" data-i18n="filter_all">Все</option></select></label><label class="control"><span data-i18n="type_filter">Тип оборудования</span><select id="type-filter" aria-label="Тип оборудования"><option value="" data-i18n="filter_all">Все</option></select></label></div></div>
+        <section class="priority-summary" aria-label="Сводка приоритетного списка">
+          <div class="priority-summary-item"><small data-i18n="stat_assets">Проверено устройств</small><b id="n-assets">—</b><span data-i18n="stat_assets_note">на выбранную дату</span></div>
+          <div class="priority-summary-item"><small data-i18n="stat_critical">Критический риск в топ‑10</small><b id="n-critical">—</b><span data-i18n="stat_critical_note">риск от 70%</span></div>
+          <div class="priority-summary-item"><small data-i18n="stat_elevated">Повышенный риск в топ‑10</small><b id="n-elevated">—</b><span data-i18n="stat_elevated_note">риск 40–69%</span></div>
+          <div class="priority-summary-item threat-summary"><small data-i18n="stat_threat">Главная угроза дня</small><b id="n-threat">—</b><span id="threat-note" data-i18n="stat_threat_note">максимальный прогноз риска</span></div>
+        </section>
+        <article class="panel ranking-panel">
+          <header class="panel-heading"><div><span class="panel-index">01</span><div><h3 data-i18n="priority_list_heading">Осмотр и обслуживание</h3><p data-i18n="priority_list_note">Сверху — устройства с наибольшей вероятностью отказа</p></div></div><div class="list-actions"><span id="count" class="count-pill">—</span><button id="clear-filters" class="text-button" type="button" data-i18n="clear_filters">Сбросить фильтры</button></div></header>
+          <div class="list-legend"><span data-i18n="asset_column">УСТРОЙСТВО</span><span data-i18n="fault_column">НЕИСПРАВНОСТЬ И ПОЯСНЕНИЕ</span><span data-i18n="risk_column">РИСК · 7 ДНЕЙ</span></div>
+          <div id="rows" class="ranking-list" role="list" aria-live="polite" aria-label="Топ устройств по риску отказа"></div>
+          <div id="ranking-empty" class="empty-state" hidden></div>
+        </article>
+      </section>
+
+      <section id="forecasts-panel" class="tab-panel" data-panel="forecasts" hidden>
+        <header class="section-heading forecasts-heading">
+          <div><div class="eyebrow" data-i18n="forecast_eyebrow">ПРОГНОЗЫ ПО ТИПАМ ОБОРУДОВАНИЯ</div><h2 data-i18n="forecast_title">Обзор оборудования</h2><p data-i18n="forecast_subtitle">Сначала выберите тип оборудования, чтобы посмотреть агрегаты и их риск отказа</p></div>
+          <label class="control date-control"><span data-i18n="date_label">Дата прогноза</span><input type="date" id="forecast-date" aria-label="Дата прогноза"></label>
+        </header>
+        <aside class="forecast-horizon-note"><span class="forecast-note-icon" aria-hidden="true">i</span><p data-i18n="forecast_horizon_note">Модель выдаёт общую вероятность отказа на 7-дневный горизонт. Отдельные вероятности для каждого дня не рассчитываются.</p></aside>
+        <div id="forecast-step-categories">
+          <div id="forecast-types" class="forecast-type-grid" aria-live="polite"><div class="loading-state"><span class="spinner"></span><span data-i18n="loading">Загружаем прогнозы…</span></div></div>
+        </div>
+        <section id="forecast-step-assets" hidden>
+          <header class="forecast-assets-heading">
+            <button id="forecast-back" class="button-secondary forecast-back" type="button"><span aria-hidden="true">←</span><span data-i18n="forecast_back">Все виды оборудования</span></button>
+            <div class="forecast-category-title"><span id="forecast-selected-icon" class="forecast-type-icon"></span><div><h3 id="forecast-selected-title"></h3><p id="forecast-selected-summary"></p></div></div>
+          </header>
+          <div id="forecast-assets" class="forecast-asset-grid" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section id="device-panel" class="tab-panel" data-panel="device" hidden>
+        <article class="panel diagnostic-panel">
+          <header class="panel-heading detail-heading"><div><span class="panel-index">02</span><div><div class="eyebrow" data-i18n="detail_eyebrow">ДИАГНОСТИКА УСТРОЙСТВА</div><h2 id="asset-title" data-i18n="select_asset">Выберите устройство</h2><p id="asset-meta" class="asset-meta">—</p></div></div><label class="asset-picker"><span data-i18n="asset_label">Выбрать устройство</span><select id="asset-select" aria-label="Устройство"></select></label></header>
+          <section id="ai-calculation" class="ai-calculation" hidden aria-live="polite" aria-busy="true">
+            <div class="ai-calculation-heading"><span class="ai-orbit" aria-hidden="true"><i></i><i></i><i></i></span><div><h3 data-i18n="ai_calc_title">Выполняется расчёт ИИ</h3><p data-i18n="ai_calc_subtitle">Запрашиваем локальную модель для выбранного устройства</p></div><b id="ai-calc-percent" class="ai-calc-percent">0%</b></div>
+            <div class="ai-progress-track" role="progressbar" aria-label="Ход расчёта ИИ" data-i18n-aria="ai_progress_label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ai-progress-fill"></span></div>
+            <ol class="ai-stage-list"><li data-ai-stage="0"><i aria-hidden="true">1</i><span data-i18n="ai_stage_1">Сбор телеметрии датчиков за последние 30 дней...</span></li><li data-ai-stage="1"><i aria-hidden="true">2</i><span data-i18n="ai_stage_2">Расчёт вероятности отказа на горизонте 7 дней (CatBoost / XGBoost)...</span></li><li data-ai-stage="2"><i aria-hidden="true">3</i><span data-i18n="ai_stage_3">Определение класса неисправности и SHAP-факторов влияния...</span></li></ol>
+          </section>
+          <div id="empty" class="empty-state" data-i18n="empty_detail">Выберите устройство в приоритетном списке, чтобы открыть карточку прогноза.</div>
+          <div id="detail-body" hidden>
+            <div class="diagnostic-intro"><div id="detail-equipment-icon" class="equipment-illustration"></div><div><span data-i18n="prediction_caption">ПРОГНОЗ НА 7 ДНЕЙ</span><p data-i18n="diagnostic_intro">Состояние по данным датчиков и локальной модели</p></div><div class="risk-summary"><span class="risk-label" data-i18n="risk_title">РИСК ОТКАЗА · 7 ДНЕЙ</span><b id="risk-big" class="risk-value">—</b><span id="risk-status" class="risk-status">—</span><span id="fault-chip" class="fault-chip large">—</span><small id="fault-code" class="fault-code"></small></div></div>
+            <section class="explanation-grid"><article class="explanation-card"><span class="lang-mark">RU</span><p id="explanation-ru"></p></article><article class="explanation-card"><span class="lang-mark kk-mark">KK</span><p id="explanation-kk"></p></article></section>
+            <div class="charts-grid"><section class="chart-card trend-card"><div class="chart-heading"><div><h3 data-i18n="chart_trend">Динамика датчиков</h3><p data-i18n="chart_trend_note">История, расчётная норма и ремонты</p></div><div class="period-toggle" role="group" aria-label="Период графика"><button type="button" data-days="14">14</button><button class="active" type="button" data-days="30">30</button></div></div><div id="sensor-series" class="sensor-series"><div class="sensor-row"><div class="sensor-name"><i class="sensor-dot temp"></i><span data-i18n="chart_temperature">Температура</span></div><div class="canvas-wrap mini-canvas"><canvas id="temperature-chart" aria-label="График температуры"></canvas></div></div><div class="sensor-row"><div class="sensor-name"><i class="sensor-dot vib"></i><span data-i18n="chart_vibration">Вибрация</span></div><div class="canvas-wrap mini-canvas"><canvas id="vibration-chart" aria-label="График вибрации"></canvas></div></div><div class="sensor-row"><div class="sensor-name"><i class="sensor-dot current"></i><span data-i18n="chart_current">Ток двигателя</span></div><div class="canvas-wrap mini-canvas"><canvas id="current-chart" aria-label="График тока двигателя"></canvas></div></div></div><div id="trend-legend" class="trend-legend"><span class="legend-solid"></span><span data-i18n="actual">Показание</span><span class="legend-dotted"></span><span data-i18n="normal_line">Норма</span><span class="legend-repair"></span><span data-i18n="repair">Ремонт</span></div><p id="no-history" class="chart-empty" hidden></p></section>
+              <section class="chart-card shap-card"><div class="chart-heading"><div><h3 data-i18n="shap_title">Пять факторов риска</h3><p data-i18n="shap_subtitle">Вклад факторов в оценку модели</p></div></div><div class="shap-key"><span><i class="key-up"></i><span data-i18n="raised">Повышает риск</span></span><span><i class="key-down"></i><span data-i18n="lowered">Снижает риск</span></span></div><div class="canvas-wrap shap-canvas"><canvas id="shap-chart" aria-label="График факторов риска"></canvas><p id="no-shap" class="chart-empty" hidden></p></div></section>
+            </div>
+          </div>
+        </article>
+      </section>
+      <footer><span data-i18n="footer">Factory Pulse · локальная система поддержки обслуживания оборудования</span><span class="footer-mark">FACTORY PULSE</span></footer>
+    </main>
+  </div>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

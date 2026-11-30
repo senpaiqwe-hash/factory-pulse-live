@@ -1,0 +1,2176 @@
+{
+  "validation_start": "2026-07-20",
+  "validation_days": 50,
+  "purge_days": 7,
+  "train_rows": 37056,
+  "validation_rows": 12000,
+  "heldout_assets": 48,
+  "features": 232,
+  "feature_groups": [
+    "A",
+    "E",
+    "F"
+  ],
+  "risk_schemes": {
+    "LightGBM/binary": {
+      "threshold": 0.68,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8210744220214904,
+          "fault_macro_f1_failures_only": 0.9142463096768723,
+          "fault_macro_f1_all_rows": 0.8025442870740274,
+          "fault_accuracy_all_rows": 0.9888333333333333,
+          "healthy_false_positives": 100,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.8225961169165502,
+          "fault_macro_f1_failures_only": 0.8901296962281834,
+          "fault_macro_f1_all_rows": 0.7808730801027766,
+          "fault_accuracy_all_rows": 0.9870833333333333,
+          "healthy_false_positives": 92,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8991820658151484,
+          "fault_macro_f1_failures_only": 0.8302808302808303,
+          "fault_macro_f1_all_rows": 0.8025131715119014,
+          "fault_accuracy_all_rows": 0.9958333333333333,
+          "healthy_false_positives": 8,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9734513274336283,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.8974358974358975,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.95,
+        "overload": 0.8387096774193549,
+        "cavitation": 0.8064516129032258
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            55,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            0,
+            5
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            9
+          ],
+          [
+            33,
+            12,
+            10,
+            25,
+            15,
+            4,
+            1,
+            11633
+          ]
+        ]
+      }
+    },
+    "LightGBM/1-P_healthy": {
+      "threshold": 0.86,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8145907470902592,
+          "fault_macro_f1_failures_only": 0.8643823183669535,
+          "fault_macro_f1_all_rows": 0.7979928381657023,
+          "fault_accuracy_all_rows": 0.99025,
+          "healthy_false_positives": 61,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.811677088499487,
+          "fault_macro_f1_failures_only": 0.8401035074441431,
+          "fault_macro_f1_all_rows": 0.7782951134252136,
+          "fault_accuracy_all_rows": 0.9896875,
+          "healthy_false_positives": 54,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8981677748454542,
+          "fault_macro_f1_failures_only": 0.6667974882260597,
+          "fault_macro_f1_all_rows": 0.6632019367298034,
+          "fault_accuracy_all_rows": 0.9925,
+          "healthy_false_positives": 7,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9215686274509803,
+        "imbalance": 0.9642857142857143,
+        "misalignment": 0.8533333333333334,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.9230769230769231,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.6785714285714286
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            47,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            27,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            18
+          ],
+          [
+            12,
+            3,
+            9,
+            23,
+            8,
+            6,
+            0,
+            11672
+          ]
+        ]
+      }
+    },
+    "LightGBM/OvR_union": {
+      "threshold": 0.51,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8177017281338713,
+          "fault_macro_f1_failures_only": 0.9009966405690208,
+          "fault_macro_f1_all_rows": 0.7853924225038207,
+          "fault_accuracy_all_rows": 0.9886666666666667,
+          "healthy_false_positives": 96,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.8154061445429704,
+          "fault_macro_f1_failures_only": 0.8746307175411653,
+          "fault_macro_f1_all_rows": 0.7663445397226254,
+          "fault_accuracy_all_rows": 0.9878125,
+          "healthy_false_positives": 83,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.875309804292674,
+          "fault_macro_f1_failures_only": 0.75,
+          "fault_macro_f1_all_rows": 0.7013732395831387,
+          "fault_accuracy_all_rows": 0.9920833333333333,
+          "healthy_false_positives": 13,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9158878504672897,
+        "imbalance": 0.9454545454545454,
+        "misalignment": 0.925,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.8,
+        "cavitation": 0.8064516129032258
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            6
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            9
+          ],
+          [
+            20,
+            11,
+            16,
+            28,
+            8,
+            9,
+            4,
+            11637
+          ]
+        ]
+      }
+    },
+    "LightGBM/OvR_max": {
+      "threshold": 0.53,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8087758631188113,
+          "fault_macro_f1_failures_only": 0.899144788717169,
+          "fault_macro_f1_all_rows": 0.784609644491093,
+          "fault_accuracy_all_rows": 0.9886666666666667,
+          "healthy_false_positives": 95,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.806688633775367,
+          "fault_macro_f1_failures_only": 0.8723692973692974,
+          "fault_macro_f1_all_rows": 0.7652387715691957,
+          "fault_accuracy_all_rows": 0.9878125,
+          "healthy_false_positives": 82,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8675194020230356,
+          "fault_macro_f1_failures_only": 0.75,
+          "fault_macro_f1_all_rows": 0.7013732395831387,
+          "fault_accuracy_all_rows": 0.9920833333333333,
+          "healthy_false_positives": 13,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9158878504672897,
+        "imbalance": 0.9454545454545454,
+        "misalignment": 0.925,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.95,
+        "overload": 0.8,
+        "cavitation": 0.8064516129032258
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            6
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            9
+          ],
+          [
+            20,
+            11,
+            16,
+            27,
+            8,
+            9,
+            4,
+            11638
+          ]
+        ]
+      }
+    },
+    "XGBoost/binary": {
+      "threshold": 0.8300000000000001,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8306033772094062,
+          "fault_macro_f1_failures_only": 0.8866865123111946,
+          "fault_macro_f1_all_rows": 0.8066915356462714,
+          "fault_accuracy_all_rows": 0.9901666666666666,
+          "healthy_false_positives": 71,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.8303635394795529,
+          "fault_macro_f1_failures_only": 0.8718878636159232,
+          "fault_macro_f1_all_rows": 0.7868978468721697,
+          "fault_accuracy_all_rows": 0.9888541666666667,
+          "healthy_false_positives": 68,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.9283553249085283,
+          "fault_macro_f1_failures_only": 0.7399267399267399,
+          "fault_macro_f1_all_rows": 0.7582566178395111,
+          "fault_accuracy_all_rows": 0.9954166666666666,
+          "healthy_false_positives": 3,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.972972972972973,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.8055555555555556,
+        "winding_overheat": 0.9382716049382716,
+        "lubrication_loss": 0.9230769230769231,
+        "overload": 0.8387096774193549,
+        "cavitation": 0.7457627118644068
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            0,
+            5
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            13
+          ],
+          [
+            18,
+            11,
+            6,
+            20,
+            13,
+            3,
+            0,
+            11662
+          ]
+        ]
+      }
+    },
+    "XGBoost/1-P_healthy": {
+      "threshold": 0.8300000000000001,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7831023520400021,
+          "fault_macro_f1_failures_only": 0.9067610365755624,
+          "fault_macro_f1_all_rows": 0.7973987823117794,
+          "fault_accuracy_all_rows": 0.9891666666666666,
+          "healthy_false_positives": 89,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7786598305283545,
+          "fault_macro_f1_failures_only": 0.8887272420322754,
+          "fault_macro_f1_all_rows": 0.7806589121316774,
+          "fault_accuracy_all_rows": 0.9882291666666667,
+          "healthy_false_positives": 80,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.9174266299274184,
+          "fault_macro_f1_failures_only": 0.7032967032967034,
+          "fault_macro_f1_all_rows": 0.6798536752596808,
+          "fault_accuracy_all_rows": 0.9929166666666667,
+          "healthy_false_positives": 9,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9230769230769231,
+        "imbalance": 1.0,
+        "misalignment": 0.8974358974358975,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.95,
+        "overload": 0.8387096774193549,
+        "cavitation": 0.7868852459016393
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            29,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            12
+          ],
+          [
+            18,
+            13,
+            11,
+            28,
+            10,
+            8,
+            1,
+            11644
+          ]
+        ]
+      }
+    },
+    "XGBoost/OvR_union": {
+      "threshold": 0.75,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7980070183200114,
+          "fault_macro_f1_failures_only": 0.8960435016946494,
+          "fault_macro_f1_all_rows": 0.7957160014960907,
+          "fault_accuracy_all_rows": 0.98925,
+          "healthy_false_positives": 86,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7957715124328908,
+          "fault_macro_f1_failures_only": 0.8641674493108379,
+          "fault_macro_f1_all_rows": 0.7717718239649876,
+          "fault_accuracy_all_rows": 0.9884375,
+          "healthy_false_positives": 75,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8911307070150063,
+          "fault_macro_f1_failures_only": 0.7142857142857143,
+          "fault_macro_f1_all_rows": 0.6809138971083073,
+          "fault_accuracy_all_rows": 0.9925,
+          "healthy_false_positives": 11,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.8932038834951457,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.9113924050632911,
+        "winding_overheat": 0.9382716049382716,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.8253968253968254
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            46,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            9
+          ],
+          [
+            21,
+            6,
+            14,
+            26,
+            6,
+            8,
+            5,
+            11647
+          ]
+        ]
+      }
+    },
+    "XGBoost/OvR_max": {
+      "threshold": 0.75,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7830659403570221,
+          "fault_macro_f1_failures_only": 0.8960435016946494,
+          "fault_macro_f1_all_rows": 0.7957160014960907,
+          "fault_accuracy_all_rows": 0.98925,
+          "healthy_false_positives": 86,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7797405839374079,
+          "fault_macro_f1_failures_only": 0.8641674493108379,
+          "fault_macro_f1_all_rows": 0.7717718239649876,
+          "fault_accuracy_all_rows": 0.9884375,
+          "healthy_false_positives": 75,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8801034176779556,
+          "fault_macro_f1_failures_only": 0.7142857142857143,
+          "fault_macro_f1_all_rows": 0.6809138971083073,
+          "fault_accuracy_all_rows": 0.9925,
+          "healthy_false_positives": 11,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.8932038834951457,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.9113924050632911,
+        "winding_overheat": 0.9382716049382716,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.8253968253968254
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            46,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            9
+          ],
+          [
+            21,
+            6,
+            14,
+            26,
+            6,
+            8,
+            5,
+            11647
+          ]
+        ]
+      }
+    },
+    "CatBoost/binary": {
+      "threshold": 0.88,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8295768182851743,
+          "fault_macro_f1_failures_only": 0.8835724365375105,
+          "fault_macro_f1_all_rows": 0.8015588813390451,
+          "fault_accuracy_all_rows": 0.9900833333333333,
+          "healthy_false_positives": 75,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.8244593385954392,
+          "fault_macro_f1_failures_only": 0.864144610423928,
+          "fault_macro_f1_all_rows": 0.7814503677054876,
+          "fault_accuracy_all_rows": 0.9888541666666667,
+          "healthy_false_positives": 69,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8937651178474164,
+          "fault_macro_f1_failures_only": 0.7256410256410256,
+          "fault_macro_f1_all_rows": 0.7232342680696274,
+          "fault_accuracy_all_rows": 0.995,
+          "healthy_false_positives": 6,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9464285714285714,
+        "imbalance": 0.9454545454545454,
+        "misalignment": 0.925,
+        "winding_overheat": 0.925,
+        "lubrication_loss": 0.8947368421052632,
+        "overload": 0.7741935483870968,
+        "cavitation": 0.7741935483870968
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            37,
+            0,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            34,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            9
+          ],
+          [
+            21,
+            10,
+            10,
+            21,
+            8,
+            3,
+            2,
+            11658
+          ]
+        ]
+      }
+    },
+    "CatBoost/1-P_healthy": {
+      "threshold": 0.9,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7524864357036796,
+          "fault_macro_f1_failures_only": 0.8796643552751213,
+          "fault_macro_f1_all_rows": 0.7427701690479631,
+          "fault_accuracy_all_rows": 0.9851666666666666,
+          "healthy_false_positives": 134,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7367010230585975,
+          "fault_macro_f1_failures_only": 0.847599803608657,
+          "fault_macro_f1_all_rows": 0.7160673241599216,
+          "fault_accuracy_all_rows": 0.983125,
+          "healthy_false_positives": 120,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.8760826499602041,
+          "fault_macro_f1_failures_only": 0.7936507936507936,
+          "fault_macro_f1_all_rows": 0.7259471389950523,
+          "fault_accuracy_all_rows": 0.9933333333333333,
+          "healthy_false_positives": 14,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9565217391304348,
+        "imbalance": 0.84,
+        "misalignment": 0.9761904761904762,
+        "winding_overheat": 0.9382716049382716,
+        "lubrication_loss": 0.88,
+        "overload": 0.8,
+        "cavitation": 0.7666666666666667
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            55,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            33,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            6
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            23,
+            9
+          ],
+          [
+            43,
+            8,
+            17,
+            37,
+            10,
+            6,
+            13,
+            11599
+          ]
+        ]
+      }
+    },
+    "CatBoost/OvR_union": {
+      "threshold": 0.72,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7888775212567187,
+          "fault_macro_f1_failures_only": 0.8851604565573785,
+          "fault_macro_f1_all_rows": 0.7649200564174672,
+          "fault_accuracy_all_rows": 0.98725,
+          "healthy_false_positives": 111,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7932266105801462,
+          "fault_macro_f1_failures_only": 0.8520370214675996,
+          "fault_macro_f1_all_rows": 0.7430316432798298,
+          "fault_accuracy_all_rows": 0.98625,
+          "healthy_false_positives": 96,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.7764604304332834,
+          "fault_macro_f1_failures_only": 0.7731379731379732,
+          "fault_macro_f1_all_rows": 0.7101126800280846,
+          "fault_accuracy_all_rows": 0.99125,
+          "healthy_false_positives": 15,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.875,
+        "imbalance": 0.9642857142857143,
+        "misalignment": 0.9382716049382716,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.7457627118644068
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            27,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            7
+          ],
+          [
+            29,
+            9,
+            21,
+            29,
+            9,
+            6,
+            8,
+            11622
+          ]
+        ]
+      }
+    },
+    "CatBoost/OvR_max": {
+      "threshold": 0.6900000000000001,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7840085883100527,
+          "fault_macro_f1_failures_only": 0.8870101575940714,
+          "fault_macro_f1_all_rows": 0.7646056370989494,
+          "fault_accuracy_all_rows": 0.9873333333333333,
+          "healthy_false_positives": 111,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7888846294881953,
+          "fault_macro_f1_failures_only": 0.8542946409332963,
+          "fault_macro_f1_all_rows": 0.7436892354275126,
+          "fault_accuracy_all_rows": 0.9864583333333333,
+          "healthy_false_positives": 95,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.7619267049005605,
+          "fault_macro_f1_failures_only": 0.7731379731379732,
+          "fault_macro_f1_all_rows": 0.7073937714827545,
+          "fault_accuracy_all_rows": 0.9908333333333333,
+          "healthy_false_positives": 16,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.875,
+        "imbalance": 0.9642857142857143,
+        "misalignment": 0.9512195121951219,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.7457627118644068
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            27,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            7
+          ],
+          [
+            27,
+            9,
+            22,
+            29,
+            9,
+            7,
+            8,
+            11622
+          ]
+        ]
+      }
+    },
+    "HistGradientBoosting/binary": {
+      "threshold": 0.81,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.8171560000997061,
+          "fault_macro_f1_failures_only": 0.8644569127397489,
+          "fault_macro_f1_all_rows": 0.7950540206941887,
+          "fault_accuracy_all_rows": 0.9898333333333333,
+          "healthy_false_positives": 70,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.8197138322758158,
+          "fault_macro_f1_failures_only": 0.853631644045178,
+          "fault_macro_f1_all_rows": 0.7817108020502587,
+          "fault_accuracy_all_rows": 0.9886458333333333,
+          "healthy_false_positives": 68,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.9058481874842924,
+          "fault_macro_f1_failures_only": 0.6614774114774116,
+          "fault_macro_f1_all_rows": 0.6933488255958714,
+          "fault_accuracy_all_rows": 0.9945833333333334,
+          "healthy_false_positives": 2,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9642857142857143,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.8055555555555556,
+        "winding_overheat": 0.925,
+        "lubrication_loss": 0.9367088607594937,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.6785714285714286
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            37,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            7
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            15
+          ],
+          [
+            18,
+            12,
+            4,
+            23,
+            13,
+            0,
+            0,
+            11663
+          ]
+        ]
+      }
+    },
+    "HistGradientBoosting/1-P_healthy": {
+      "threshold": 0.31,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7931391396370613,
+          "fault_macro_f1_failures_only": 0.9162265316736862,
+          "fault_macro_f1_all_rows": 0.7886924526366986,
+          "fault_accuracy_all_rows": 0.9881666666666666,
+          "healthy_false_positives": 110,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7922422991333294,
+          "fault_macro_f1_failures_only": 0.8812637121438701,
+          "fault_macro_f1_all_rows": 0.765148893663929,
+          "fault_accuracy_all_rows": 0.986875,
+          "healthy_false_positives": 94,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.862345542888914,
+          "fault_macro_f1_failures_only": 0.8571428571428571,
+          "fault_macro_f1_all_rows": 0.7769620954989007,
+          "fault_accuracy_all_rows": 0.9933333333333333,
+          "healthy_false_positives": 16,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9818181818181818,
+        "imbalance": 1.0,
+        "misalignment": 0.9382716049382716,
+        "winding_overheat": 0.9512195121951219,
+        "lubrication_loss": 0.975609756097561,
+        "overload": 0.8,
+        "cavitation": 0.7666666666666667
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            29,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            23,
+            13
+          ],
+          [
+            33,
+            13,
+            18,
+            27,
+            10,
+            7,
+            2,
+            11623
+          ]
+        ]
+      }
+    },
+    "HistGradientBoosting/OvR_union": {
+      "threshold": 0.15000000000000002,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7835708910861142,
+          "fault_macro_f1_failures_only": 0.895639596923358,
+          "fault_macro_f1_all_rows": 0.7619955276303929,
+          "fault_accuracy_all_rows": 0.9868333333333333,
+          "healthy_false_positives": 122,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7880871886502495,
+          "fault_macro_f1_failures_only": 0.8619210118587081,
+          "fault_macro_f1_all_rows": 0.735617612397984,
+          "fault_accuracy_all_rows": 0.9855208333333333,
+          "healthy_false_positives": 107,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.762640755178992,
+          "fault_macro_f1_failures_only": 0.7973137973137973,
+          "fault_macro_f1_all_rows": 0.7182410517276987,
+          "fault_accuracy_all_rows": 0.9920833333333333,
+          "healthy_false_positives": 15,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9137931034482759,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.925,
+        "winding_overheat": 0.9397590361445783,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.7868852459016393
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            11,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            5
+          ],
+          [
+            34,
+            15,
+            19,
+            31,
+            11,
+            7,
+            5,
+            11611
+          ]
+        ]
+      }
+    },
+    "HistGradientBoosting/OvR_max": {
+      "threshold": 0.14,
+      "subgroups": {
+        "ALL": {
+          "rows": 12000,
+          "risk_average_precision": 0.7816226858602635,
+          "fault_macro_f1_failures_only": 0.895639596923358,
+          "fault_macro_f1_all_rows": 0.7606332926891114,
+          "fault_accuracy_all_rows": 0.98675,
+          "healthy_false_positives": 123,
+          "nonhealthy_rows": 267
+        },
+        "SEEN_ASSETS": {
+          "rows": 9600,
+          "risk_average_precision": 0.7867254837533663,
+          "fault_macro_f1_failures_only": 0.8619210118587081,
+          "fault_macro_f1_all_rows": 0.7340444475977039,
+          "fault_accuracy_all_rows": 0.9854166666666667,
+          "healthy_false_positives": 108,
+          "nonhealthy_rows": 232
+        },
+        "UNSEEN_ASSETS": {
+          "rows": 2400,
+          "risk_average_precision": 0.7559797344778569,
+          "fault_macro_f1_failures_only": 0.7973137973137973,
+          "fault_macro_f1_all_rows": 0.7182410517276987,
+          "fault_accuracy_all_rows": 0.9920833333333333,
+          "healthy_false_positives": 15,
+          "nonhealthy_rows": 35
+        }
+      },
+      "per_class_f1_fault_rows": {
+        "bearing_wear": 0.9137931034482759,
+        "imbalance": 0.9824561403508771,
+        "misalignment": 0.925,
+        "winding_overheat": 0.9397590361445783,
+        "lubrication_loss": 0.9629629629629629,
+        "overload": 0.7586206896551724,
+        "cavitation": 0.7868852459016393
+      },
+      "confusion_matrix": {
+        "labels": [
+          "bearing_wear",
+          "imbalance",
+          "misalignment",
+          "winding_overheat",
+          "lubrication_loss",
+          "overload",
+          "cavitation",
+          "healthy"
+        ],
+        "matrix": [
+          [
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            11,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            5
+          ],
+          [
+            34,
+            15,
+            19,
+            31,
+            11,
+            7,
+            6,
+            11610
+          ]
+        ]
+      }
+    }
+  }
+}

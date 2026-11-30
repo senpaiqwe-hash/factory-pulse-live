@@ -1,0 +1,59 @@
+"""Shared offline inference for single-model and task-specific model bundles."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from .advanced_features import add_causal_features, apply_feature_state
+from .features import make_features, model_matrix
+
+
+def predict_bundle(bundle: dict, frame: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
+    """Return causal features, 7-day risk probabilities and raw fault classes."""
+    legacy_groups = bundle.get("feature_groups", [])
+    risk_groups = bundle.get("risk_feature_groups", legacy_groups)
+    fault_groups = bundle.get("fault_feature_groups", legacy_groups)
+    blend_model = bundle.get("risk_blend_model")
+    blend_groups = bundle.get("risk_blend_feature_groups", [])
+    groups_union = tuple(g for g in "ABCDEF" if g in set(risk_groups + fault_groups + blend_groups))
+
+    features = add_causal_features(make_features(frame), groups_union)
+    risk_state = bundle.get("risk_feature_state", bundle.get("feature_state"))
+    fault_state = bundle.get("fault_feature_state", bundle.get("feature_state"))
+    risk_features = apply_feature_state(features, risk_groups, risk_state)
+    fault_features = apply_feature_state(features, fault_groups, fault_state)
+
+    risk_columns = bundle.get("risk_feature_columns", bundle.get("feature_columns"))
+    fault_columns = bundle.get("fault_feature_columns", bundle.get("feature_columns"))
+    X_risk = model_matrix(risk_features, risk_columns)
+    X_fault = model_matrix(fault_features, fault_columns)
+    risk_model = bundle["risk_model"]
+    risk_classes = list(risk_model.classes_)
+    if 1 not in risk_classes:
+        raise ValueError("Risk model does not contain positive class 1")
+    risk = risk_model.predict_proba(X_risk)[:, risk_classes.index(1)]
+
+    blend_weight = float(bundle.get("risk_blend_weight", 0.0))
+    if blend_model is not None and blend_weight:
+        blend_groups = bundle.get("risk_blend_feature_groups", [])
+        blend_state = bundle.get("risk_blend_feature_state")
+        blend_features = apply_feature_state(features, blend_groups, blend_state)
+        blend_columns = bundle.get("risk_blend_feature_columns")
+        X_blend = model_matrix(blend_features, blend_columns)
+        classes = list(blend_model.classes_)
+        if 1 not in classes:
+            raise ValueError("Risk blend model does not contain positive class 1")
+        blend_risk = blend_model.predict_proba(X_blend)[:, classes.index(1)]
+        risk = (1.0 - blend_weight) * risk + blend_weight * blend_risk
+
+    fault_raw = bundle["fault_model"].predict(X_fault)
+    label_map = bundle.get("fault_label_map")
+    if label_map is not None:
+        codes = np.asarray(label_map, dtype=object)
+        indexes = np.asarray(fault_raw, dtype=int)
+        if (indexes < 0).any() or (indexes >= len(codes)).any():
+            raise ValueError("Fault model returned an unknown encoded class")
+        fault = codes[indexes].astype(str)
+    else:
+        fault = np.asarray(fault_raw).astype(str)
+    return features, risk, fault

@@ -1,0 +1,90 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const state = { date: "", asset: "", ranking: [], selected: null };
+  const pct = (v) => `${(Number(v) * 100).toFixed(1)}%`;
+  const num = (v, digits=2) => v == null || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(digits);
+  async function api(url, options) {
+    const r = await fetch(url, options);
+    if (!r.ok) throw new Error((await r.text()) || `HTTP ${r.status}`);
+    return r.json();
+  }
+  function riskClass(v) { return v >= .6 ? "high" : v >= .3 ? "medium" : "low"; }
+  function renderRows(items) {
+    state.ranking = items || [];
+    $("count").textContent = `${state.ranking.length} устройств`;
+    $("rows").innerHTML = state.ranking.map((x) => `<tr data-asset="${esc(x.asset_id)}" class="${state.asset === x.asset_id ? "selected" : ""}">
+      <td><b>${esc(x.asset_id)}</b></td><td>${esc(x.asset_type)}</td><td>${esc(x.shop)}</td>
+      <td><span class="chip">${esc(x.fault_type)}</span></td>
+      <td><span class="risk ${riskClass(x.risk_7d)}">${pct(x.risk_7d)}</span></td>
+      <td class="explain-cell"><span><b>RU</b> ${esc(x.explanation_ru)}</span><span><b>KZ</b> ${esc(x.explanation_kk)}</span></td></tr>`).join("");
+    $("rows").querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => selectAsset(tr.dataset.asset)));
+    if (!state.asset && state.ranking.length) selectAsset(state.ranking[0].asset_id);
+    else if (state.asset && !state.ranking.some((x) => x.asset_id === state.asset) && state.ranking.length) selectAsset(state.ranking[0].asset_id);
+  }
+  async function refreshRanking() {
+    if (!state.date) return;
+    try {
+      const data = await api(`/api/ranking?date=${encodeURIComponent(state.date)}&limit=10`);
+      renderRows(data.items);
+      $("n-high").textContent = data.high_risk_count ?? "—";
+      $("n-assets").textContent = data.asset_count ?? "—";
+      $("last-date").textContent = data.date;
+    } catch (e) { $("rows").innerHTML = `<tr><td colspan="6">Ошибка загрузки: ${esc(e.message)}</td></tr>`; }
+  }
+  function lineChart(canvas, points, key, color, opts={}) {
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1, w = Math.max(240, canvas.clientWidth), h = 100;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    const c = canvas.getContext("2d"); c.scale(dpr,dpr); c.clearRect(0,0,w,h);
+    const values = points.map(p => Number(p[key])).filter(Number.isFinite);
+    if (values.length < 2) { c.fillStyle="#718079"; c.font="12px sans-serif"; c.fillText("Недостаточно истории", 8, 20); return; }
+    let min = opts.min ?? Math.min(...values), max = opts.max ?? Math.max(...values);
+    if (max === min) { max += 1; min -= 1; }
+    const pad={l:30,r:6,t:6,b:8}, x=(i)=>pad.l+i*(w-pad.l-pad.r)/(points.length-1), y=(v)=>h-pad.b-(v-min)*(h-pad.t-pad.b)/(max-min);
+    c.strokeStyle="#e7ece8"; c.lineWidth=1; c.beginPath(); c.moveTo(pad.l,pad.t); c.lineTo(pad.l,h-pad.b); c.lineTo(w-pad.r,h-pad.b); c.stroke();
+    c.fillStyle="#718079"; c.font="10px sans-serif"; c.fillText(num(max,1),2,12); c.fillText(num(min,1),2,h-2);
+    c.strokeStyle=color; c.lineWidth=2; c.beginPath(); let started=false;
+    points.forEach((p,i)=>{const v=Number(p[key]);if(!Number.isFinite(v)){started=false;return;}if(!started){c.moveTo(x(i),y(v));started=true;}else c.lineTo(x(i),y(v));}); c.stroke();
+  }
+  function renderDetail(data) {
+    const cur=data.current, hist=data.history||[]; state.selected=cur;
+    $("empty").hidden=true; $("detail-body").hidden=false;
+    $("asset-title").textContent=cur.asset_id;
+    $("asset-select").value=cur.asset_id;
+    $("risk-big").textContent=pct(cur.risk_7d);
+    $("fault-chip").textContent=cur.fault_type;
+    $("explanation-ru").textContent=cur.explanation_ru;
+    $("explanation-kk").textContent=cur.explanation_kk;
+    lineChart($("risk-chart"),hist,"risk_7d","#c76b28",{min:0,max:1});
+    lineChart($("temp-chart"),hist,"temperature_c","#167b56");
+    lineChart($("vib-chart"),hist,"vibration","#4f78b8",{min:0});
+  }
+  async function selectAsset(id) {
+    if (!id) return; state.asset=id;
+    $("asset-select").value=id;
+    $("rows").querySelectorAll("tr").forEach((tr)=>tr.classList.toggle("selected",tr.dataset.asset===id));
+    try { renderDetail(await api(`/api/assets/${encodeURIComponent(id)}?date=${encodeURIComponent(state.date)}`)); }
+    catch(e) { $("asset-title").textContent=id; $("detail-body").hidden=true; $("empty").hidden=false; $("empty").textContent=`Не удалось загрузить историю: ${e.message}`; }
+  }
+  async function simulate() {
+    if (!state.asset) return;
+    const payload={asset_id:state.asset,date:state.date,vibration_delta:Number($("vib-delta").value),temperature_delta:Number($("temp-delta").value),current_delta:Number($("current-delta").value),advance_day:$("advance").checked};
+    try { const r=await api("/api/simulate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); $("sim-result").hidden=false; $("sim-result").textContent=`Сценарий: риск ${pct(r.risk_7d)}, класс ${r.fault_type}. ${r.explanation_ru}`; }
+    catch(e) { $("sim-result").hidden=false; $("sim-result").textContent=`Ошибка сценария: ${e.message}`; }
+  }
+  async function init() {
+    try {
+      const m=await api("/api/meta"); const dates=m.dates||[]; state.date=dates.at(-1)||"";
+      $("date").min=dates[0]||""; $("date").max=dates.at(-1)||""; $("date").value=state.date;
+      $("asset-select").innerHTML=(m.assets||[]).map(id=>`<option value="${esc(id)}">${esc(id)}</option>`).join("");
+      await refreshRanking();
+    } catch(e) { $("rows").innerHTML=`<tr><td colspan="6">Ошибка запуска демо: ${esc(e.message)}</td></tr>`; }
+  }
+  $("date").addEventListener("change",async(e)=>{state.date=e.target.value;state.asset="";await refreshRanking();});
+  $("asset-select").addEventListener("change",(e)=>selectAsset(e.target.value));
+  $("run-sim").addEventListener("click",simulate);
+  for(const [input,out] of [["vib-delta","vib-out"],["temp-delta","temp-out"],["current-delta","current-out"]]) $(input).addEventListener("input",(e)=>$(out).textContent=e.target.value);
+  window.addEventListener("resize",()=>{if(state.asset)selectAsset(state.asset);});
+  init();
+})();
